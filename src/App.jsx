@@ -1,7 +1,9 @@
+import HomePage from "./components/templates/HomePage"
+
 function App() {
   return (
     <>
-    <h3>Crypto App</h3>
+      <HomePage/>
     </>
   )
 }

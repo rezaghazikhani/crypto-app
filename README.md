@@ -17,4 +17,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 
 
-API = https://api1.tabdeal.org/r/api/v1/exchangeInfo
+API =https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=2&x_cg_demo_api_key=CG-MKo5SRobyUM31fNX6bjwL9W3
