@@ -1,0 +1,310 @@
+/* src/components/modules/LoadingSpinner.module.css */
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24rem;
+  transition: all 0.3s ease;
+}
+
+.container.fullScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  min-height: 100vh;
+}
+
+.container.light {
+  background: linear-gradient(135deg, #eff6ff 0%, #faf5ff 100%);
+}
+
+.container.dark {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
+.content {
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.spinnerWrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 9999px;
+  border-width: 4px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.spinnerInner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinnerDot {
+  border-radius: 9999px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.textContainer {
+  margin-bottom: 1.5rem;
+}
+
+.loadingText {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.loadingText.light {
+  color: #374151;
+}
+
+.loadingText.dark {
+  color: #f3f4f6;
+}
+
+.dots {
+  display: inline-block;
+  width: 1.5rem;
+  text-align: left;
+}
+
+.loadingSubtext {
+  font-size: 0.875rem;
+}
+
+.loadingSubtext.light {
+  color: #6b7280;
+}
+
+.loadingSubtext.dark {
+  color: #9ca3af;
+}
+
+.progressBar {
+  width: 200px;
+  height: 3px;
+  background-color: rgba(59, 130, 246, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 9999px;
+  animation: progress 2s ease-in-out infinite;
+  width: 30%;
+}
+
+.tableLoading {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tableLoading.light {
+  background-color: white;
+}
+
+.tableLoading.dark {
+  background-color: #1f2937;
+}
+
+.smallSpinner {
+  display: inline-block;
+  position: relative;
+}
+
+.smallSpinnerCircle {
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.smallSpinnerCircle.light {
+  border-top-color: #3b82f6;
+  border-right-color: #3b82f6;
+}
+
+.smallSpinnerCircle.dark {
+  border-top-color: #60a5fa;
+  border-right-color: #60a5fa;
+}
+
+.skeletonContainer {
+  animation: fadeIn 0.3s ease;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonRow.light {
+  border-color: #f3f4f6;
+  background-color: white;
+}
+
+.skeletonRow.dark {
+  border-color: #374151;
+  background-color: #1f2937;
+}
+
+.skeletonCell {
+  padding: 0 1rem;
+}
+
+.skeletonRank {
+  width: 3rem;
+}
+
+.skeletonCoin {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skeletonImage {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonRow.dark .skeletonImage {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonText {
+  flex: 1;
+}
+
+.skeletonLine {
+  height: 0.75rem;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonRow.dark .skeletonLine {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonName {
+  width: 120px;
+  height: 1rem;
+}
+
+.skeletonSymbol {
+  width: 60px;
+  height: 0.75rem;
+}
+
+.skeletonPrice {
+  width: 100px;
+  height: 1.25rem;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  border-radius: 0.25rem;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonRow.dark .skeletonPrice {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonChange {
+  width: 80px;
+}
+
+.skeletonVolume {
+  width: 120px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 50%;
+    transform: translateX(0);
+  }
+  100% {
+    width: 100%;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

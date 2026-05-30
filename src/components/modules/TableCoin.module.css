@@ -1,0 +1,882 @@
+/* src/components/modules/TableCoin.module.css */
+
+.container {
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.container.light {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.container.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* دکمه دارک مود */
+.darkModeBtn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: #1f2937;
+  color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.darkModeBtn:hover {
+  transform: scale(1.1);
+}
+
+/* هدر */
+.header {
+  background: rgba(255,255,255,0.9);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.container.dark .header {
+  background: rgba(31,41,55,0.9);
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.875rem;
+}
+
+.container.dark .subtitle {
+  color: #9ca3af;
+}
+
+.searchInput {
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  width: 250px;
+  font-size: 0.875rem;
+}
+
+.container.dark .searchInput {
+  background: #374151;
+  color: white;
+  border-color: #4b5563;
+}
+
+/* کارت‌های آمار */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+}
+
+.container.dark .statCard {
+  background: #1f2937;
+}
+
+.statIcon {
+  font-size: 2rem;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.container.dark .statLabel {
+  color: #9ca3af;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.container.dark .statValue {
+  color: white;
+}
+
+/* جدول */
+.tableContainer {
+  background: white;
+  border-radius: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.container.dark .tableContainer {
+  background: #1f2937;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.tableHeader {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+}
+
+.tableHeader th {
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.thRank {
+  width: 70px;
+  text-align: center;
+}
+
+.thCoin {
+  text-align: right;
+}
+
+.thPrice {
+  text-align: left;
+}
+
+.thChange {
+  text-align: left;
+}
+
+.thVolume {
+  text-align: left;
+}
+
+.tableRow {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.2s;
+}
+
+.tableRow:hover {
+  background: #f9fafb;
+}
+
+.container.dark .tableRow {
+  border-color: #374151;
+}
+
+.container.dark .tableRow:hover {
+  background: #374151;
+}
+
+.tableRow td {
+  padding: 1rem;
+}
+
+.tdRank {
+  text-align: center;
+}
+
+.rankBadge {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  background: #f3f4f6;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.container.dark .rankBadge {
+  background: #374151;
+  color: #9ca3af;
+}
+
+.coinInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.coinImg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.coinName {
+  font-weight: 600;
+}
+
+.container.dark .coinName {
+  color: white;
+}
+
+.coinSymbol {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.price {
+  font-weight: 600;
+  color: #16a34a;
+  font-family: monospace;
+}
+
+.container.dark .price {
+  color: #4ade80;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.change.up {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.container.dark .change.up {
+  background: rgba(34,197,94,0.2);
+  color: #4ade80;
+}
+
+.change.down {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.container.dark .change.down {
+  background: rgba(239,68,68,0.2);
+  color: #f87171;
+}
+
+.volume {
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.container.dark .volume {
+  color: #9ca3af;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  background: white;
+  color: #374151;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.container.dark .pageBtn {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+.container.dark .pageBtn:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pageNum {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  background: #f3f4f6;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.pageNum:hover {
+  background: #e5e7eb;
+}
+
+.pageNum.activePage {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+}
+
+.container.dark .pageNum {
+  background: #1f2937;
+  color: #d1d5db;
+}
+
+.container.dark .pageNum:hover {
+  background: #374151;
+}
+
+.dots {
+  padding: 0 0.25rem;
+  color: #9ca3af;
+}
+
+/* فوتر */
+.footer {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  background: rgba(255,255,255,0.7);
+  border-radius: 0.75rem;
+  color: #4b5563;
+}
+
+.container.dark .footer {
+  background: rgba(31,41,55,0.7);
+  color: #9ca3af;
+}
+
+/* لودینگ */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 1rem;
+  }
+  
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .searchInput {
+    width: 100%;
+  }
+  
+  .headerTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .pageBtn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .pageNum {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .statValue {
+    font-size: 1.2rem;
+  }
+  
+  .statIcon {
+    font-size: 1.5rem;
+  }
+  
+  .tableHeader th,
+  .tableRow td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .coinImg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .coinName {
+    font-size: 0.75rem;
+  }
+}
+
+/* برای چپ چین شدن */
+
+.thRank {
+  width: 70px;
+  text-align: center;
+}
+
+.thCoin {
+  text-align: left !important;  /* چپ */
+}
+
+.thPrice {
+  text-align: left !important;  /* چپ */
+}
+
+.thChange {
+  text-align: left !important;  /* چپ */
+}
+
+.thVolume {
+  text-align: left !important;  /* چپ */
+}
+
+/* سلول‌ها */
+.tdRank {
+  text-align: center;
+}
+
+.tdCoin {
+  text-align: left !important;  /* چپ */
+}
+
+.coinInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: flex-start;  /* چپ */
+}
+
+.tdPrice {
+  text-align: left !important;
+}
+
+.tdChange {
+  text-align: left !important;
+}
+
+.tdVolume {
+  text-align: left !important;
+}
+
+/* به فایل TableCoin.module.css اضافه کن - بخش سرچ */
+
+/* باکس سرچ */
+.searchWrapper {
+  margin-bottom: 2rem;
+}
+
+.searchContainer {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.searchIcon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 1rem 3rem 1rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background: white;
+  color: #1f2937;
+}
+
+.container.dark .searchInput {
+  background: #1f2937;
+  color: white;
+}
+
+.searchInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.container.dark .searchInput:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+.clearBtn {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #9ca3af;
+  transition: color 0.2s;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.clearBtn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.searchResult {
+  text-align: center;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.container.dark .searchResult {
+  color: #9ca3af;
+}
+
+/* انیمیشن برای سرچ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchResult {
+  animation: slideDown 0.3s ease;
+}
+
+/* Pagination - حتماً این بخش رو به فایل CSS اضافه کن */
+
+.pagination {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+  padding: 1rem !important;
+  flex-wrap: wrap !important;
+  border-radius: 0.75rem !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.container.dark .pagination {
+  background: rgba(31, 41, 55, 0.5) !important;
+}
+
+.pageBtn {
+  padding: 0.5rem 1rem !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  background: white !important;
+  color: #374151 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #e5e7eb !important;
+  transform: translateY(-2px) !important;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.container.dark .pageBtn {
+  background: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+.container.dark .pageBtn:hover:not(:disabled) {
+  background: #4b5563 !important;
+}
+
+.pageNumbers {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+}
+
+.pageNum {
+  min-width: 2.5rem !important;
+  height: 2.5rem !important;
+  padding: 0 0.5rem !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  transition: all 0.2s ease !important;
+}
+
+.pageNum:hover {
+  background: #e5e7eb !important;
+}
+
+.pageNum.activePage {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  color: white !important;
+}
+
+.container.dark .pageNum {
+  background: #1f2937 !important;
+  color: #d1d5db !important;
+}
+
+.container.dark .pageNum:hover {
+  background: #374151 !important;
+}
+
+.dots {
+  padding: 0 0.25rem !important;
+  color: #9ca3af !important;
+}
+
+.noResult {
+  text-align: center !important;
+  padding: 3rem !important;
+  color: #9ca3af !important;
+}
+
+.noResult span {
+  font-size: 3rem !important;
+  display: block !important;
+  margin-bottom: 1rem !important;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .pageBtn {
+    padding: 0.375rem 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .pageNum {
+    min-width: 2rem !important;
+    height: 2rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+/* به فایل TableCoin.module.css اضافه کن */
+
+.changeIcon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* استایل‌های Pagination که حتماً کار کنه */
+.pagination {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+  padding: 1rem !important;
+  flex-wrap: wrap !important;
+  border-radius: 0.75rem !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.container.dark .pagination {
+  background: rgba(31, 41, 55, 0.5) !important;
+}
+
+.pageBtn {
+  padding: 0.5rem 1rem !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  background: white !important;
+  color: #374151 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #e5e7eb !important;
+  transform: translateY(-2px) !important;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.container.dark .pageBtn {
+  background: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+.container.dark .pageBtn:hover:not(:disabled) {
+  background: #4b5563 !important;
+}
+
+.pageNumbers {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+}
+
+.pageNum {
+  min-width: 2.5rem !important;
+  height: 2.5rem !important;
+  padding: 0 0.5rem !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  transition: all 0.2s ease !important;
+}
+
+.pageNum:hover {
+  background: #e5e7eb !important;
+}
+
+.pageNum.activePage {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  color: white !important;
+}
+
+.container.dark .pageNum {
+  background: #1f2937 !important;
+  color: #d1d5db !important;
+}
+
+.container.dark .pageNum:hover {
+  background: #374151 !important;
+}
+
+.dots {
+  padding: 0 0.25rem !important;
+  color: #9ca3af !important;
+}

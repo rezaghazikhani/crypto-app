@@ -1,0 +1,115 @@
+/* src/components/modules/Pagination.module.css */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pagination.light {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.pagination.dark {
+  background: rgba(31, 41, 55, 0.7);
+}
+
+.pageButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.pageButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination.light .pageButton {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.pagination.light .pageButton:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.pagination.dark .pageButton {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+.pagination.dark .pageButton:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pageNumber {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.pagination.light .pageNumber {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.pagination.light .pageNumber:hover {
+  background: #e5e7eb;
+}
+
+.pagination.light .pageNumber.active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+}
+
+.pagination.dark .pageNumber {
+  background: #1f2937;
+  color: #d1d5db;
+}
+
+.pagination.dark .pageNumber:hover {
+  background: #374151;
+}
+
+.pagination.dark .pageNumber.active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+}
+
+.dots {
+  padding: 0 0.25rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .pageButton {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  
+  .pageNumber {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+  }
+}
