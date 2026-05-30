@@ -1,0 +1,519 @@
+/* src/components/modules/Loading.module.css */
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading.fullScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+}
+
+.loading.light {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.loading.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.content {
+  text-align: center;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* ========== اسپینر ========== */
+.spinnerContainer {
+  margin-bottom: 2rem;
+}
+
+.spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.spinnerRing {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.spinnerRing:nth-child(1) {
+  border-top-color: #ff6b6b;
+  animation-delay: 0s;
+}
+
+.spinnerRing:nth-child(2) {
+  border-right-color: #4ecdc4;
+  animation-delay: 0.3s;
+}
+
+.spinnerRing:nth-child(3) {
+  border-bottom-color: #45b7d1;
+  animation-delay: 0.6s;
+}
+
+.spinnerCore {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1s ease infinite;
+}
+
+/* ========== پالس ========== */
+.pulseContainer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pulseCircle {
+  width: 20px;
+  height: 20px;
+  background: #3b82f6;
+  border-radius: 50%;
+  animation: pulseScale 1.5s ease infinite;
+}
+
+.pulseCircle:nth-child(2) {
+  animation-delay: 0.2s;
+  background: #8b5cf6;
+}
+
+.pulseCircle:nth-child(3) {
+  animation-delay: 0.4s;
+  background: #ec4899;
+}
+
+/* ========== اسکلتون ========== */
+.skeletonContainer {
+  width: 300px;
+  margin-bottom: 2rem;
+}
+
+.skeletonHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.skeletonAvatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 50%;
+  animation: shimmer 1.5s infinite;
+}
+
+.loading.dark .skeletonAvatar {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonTitle {
+  width: 150px;
+  height: 20px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+}
+
+.loading.dark .skeletonTitle {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonContent {
+  margin-bottom: 1rem;
+}
+
+.skeletonLine {
+  height: 12px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonLineShort {
+  width: 60%;
+  height: 12px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+}
+
+.loading.dark .skeletonLine,
+.loading.dark .skeletonLineShort {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skeletonCard {
+  height: 80px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 12px;
+  animation: shimmer 1.5s infinite;
+}
+
+.loading.dark .skeletonCard {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+/* ========== ویو ========== */
+.waveContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2rem;
+}
+
+.wave {
+  width: 8px;
+  height: 40px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius: 4px;
+  animation: wave 1s ease infinite;
+}
+
+.wave:nth-child(1) { animation-delay: 0s; height: 30px; }
+.wave:nth-child(2) { animation-delay: 0.1s; height: 50px; }
+.wave:nth-child(3) { animation-delay: 0.2s; height: 40px; }
+.wave:nth-child(4) { animation-delay: 0.3s; height: 60px; }
+.wave:nth-child(5) { animation-delay: 0.4s; height: 35px; }
+
+/* ========== کریپتو ========== */
+.cryptoContainer {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+}
+
+.cryptoCoin {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #f7931a, #ffd93d);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float3d 2s ease infinite;
+  box-shadow: 0 10px 30px rgba(247, 147, 26, 0.3);
+}
+
+.cryptoCoin2 {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #627eea, #8b5cf6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 30px;
+  left: 50px;
+  animation: float3d 2s ease infinite 0.3s;
+  box-shadow: 0 10px 30px rgba(98, 126, 234, 0.3);
+}
+
+.cryptoCoin3 {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #00a86b, #10b981);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 60px;
+  left: 25px;
+  animation: float3d 2s ease infinite 0.6s;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+}
+
+.cryptoInner {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cryptoIcon {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+/* ========== پروگرس ========== */
+.progressContainer {
+  width: 250px;
+  margin-bottom: 2rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  border-radius: 10px;
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.progressGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5));
+  animation: glow 1.5s ease infinite;
+}
+
+.progressText {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+/* ========== متن‌ها ========== */
+.textContainer {
+  margin-bottom: 1.5rem;
+}
+
+.message {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 0.5rem;
+}
+
+.dots {
+  display: inline-block;
+  width: 30px;
+  text-align: left;
+}
+
+.subMessage {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* ========== تلمیحات ========== */
+.tips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  margin-top: 1rem;
+}
+
+.tipIcon {
+  font-size: 1rem;
+}
+
+.tipText {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========== لودینگ مخصوص جدول ========== */
+.tableLoading {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+}
+
+.tableLoading.light {
+  background: white;
+}
+
+.tableLoading.dark {
+  background: #1f2937;
+}
+
+/* ========== اسپینر کوچک ========== */
+.smallSpinner {
+  display: inline-block;
+}
+
+.smallSpinner.small {
+  width: 16px;
+  height: 16px;
+}
+
+.smallSpinner.medium {
+  width: 24px;
+  height: 24px;
+}
+
+.smallSpinner.large {
+  width: 32px;
+  height: 32px;
+}
+
+.smallSpinnerCircle {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ========== اسکلتون لیست ========== */
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeletonItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+
+.skeletonItem.dark {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.skeletonAvatarSmall {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 50%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonItem.dark .skeletonAvatarSmall {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonTextLine {
+  width: 120px;
+  height: 12px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonTextLineShort {
+  width: 60px;
+  height: 10px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonItem.dark .skeletonTextLine,
+.skeletonItem.dark .skeletonTextLineShort {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+/* ========== انیمیشن‌ها ========== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.5; }
+}
+
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+}
+
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+@keyframes glow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
