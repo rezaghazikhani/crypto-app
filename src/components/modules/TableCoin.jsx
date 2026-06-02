@@ -5,17 +5,17 @@ import Header from "./Header";
 import CoinChart from "./CoinChart";
 
 // مسیر عکس‌ها
-import chartDown from '../../assets/chart-down.svg';
-import chartUp from '../../assets/chat-up.svg';
+import chartDown from "../../assets/chart-down.svg";
+import chartUp from "../../assets/chat-up.svg";
 
 function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCoin, setSelectedCoin] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
-    const savedMode = localStorage.getItem('darkMode');
-    return savedMode !== null ? savedMode === 'true' : true;
+    const savedMode = localStorage.getItem("darkMode");
+    return savedMode !== null ? savedMode === "true" : true;
   });
-  
+
   const openChart = (coin) => {
     setSelectedCoin(coin);
   };
@@ -25,18 +25,19 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
   };
 
   useEffect(() => {
-    localStorage.setItem('darkMode', darkMode);
+    localStorage.setItem("darkMode", darkMode);
     if (darkMode) {
-      document.body.classList.add('dark-mode');
+      document.body.classList.add("dark-mode");
     } else {
-      document.body.classList.remove('dark-mode');
+      document.body.classList.remove("dark-mode");
     }
   }, [darkMode]);
 
   // فیلتر سمت کلاینت
-  const filteredCoins = coins?.filter((coin) =>
-    coin.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    coin.symbol?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredCoins = coins?.filter(
+    (coin) =>
+      coin.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      coin.symbol?.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   // فرمت اعداد
@@ -68,9 +69,14 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
   }
 
   return (
-    <div className={`${styles.container} ${darkMode ? styles.dark : styles.light}`}>
-      <button onClick={() => setDarkMode(!darkMode)} className={styles.darkModeBtn}>
-        {darkMode ? '☀️' : '🌙'}
+    <div
+      className={`${styles.container} ${darkMode ? styles.dark : styles.light}`}
+    >
+      <button
+        onClick={() => setDarkMode(!darkMode)}
+        className={styles.darkModeBtn}
+      >
+        {darkMode ? "☀️" : "🌙"}
       </button>
 
       <div className={styles.wrapper}>
@@ -88,7 +94,10 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
               className={styles.searchInput}
             />
             {searchTerm && (
-              <button onClick={() => setSearchTerm("")} className={styles.clearBtn}>
+              <button
+                onClick={() => setSearchTerm("")}
+                className={styles.clearBtn}
+              >
                 ✕
               </button>
             )}
@@ -146,55 +155,70 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
             </thead>
             <tbody>
               {filteredCoins.map((coin, index) => (
-                <tr 
-                  key={coin.id} 
+                <tr
+                  key={coin.id}
                   className={styles.tableRow}
                   onClick={() => openChart(coin)}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: "pointer" }}
                 >
                   <td className={styles.tdRank}>
                     <span className={styles.rankBadge}>{index + 1}</span>
                   </td>
                   <td className={styles.tdCoin}>
                     <div className={styles.coinInfo}>
-                      <img 
-                        src={coin.image} 
-                        alt={coin.name} 
+                      <img
+                        src={coin.image}
+                        alt={coin.name}
                         className={styles.coinImg}
                         onError={(e) => {
-                          e.target.src = "https://assets.coingecko.com/coins/images/1/large/bitcoin.png";
+                          e.target.src =
+                            "https://assets.coingecko.com/coins/images/1/large/bitcoin.png";
                         }}
                       />
                       <div>
                         <div className={styles.coinName}>{coin.name}</div>
-                        <div className={styles.coinSymbol}>{coin.symbol.toUpperCase()}</div>
+                        <div className={styles.coinSymbol}>
+                          {coin.symbol.toUpperCase()}
+                        </div>
                       </div>
                     </div>
                   </td>
                   <td className={styles.tdPrice}>
-                    <span className={styles.price}>${formatNumber(coin.current_price)}</span>
+                    <span className={styles.price}>
+                      ${formatNumber(coin.current_price)}
+                    </span>
                   </td>
                   <td className={styles.tdChange}>
-                    <span className={`${styles.change} ${coin.price_change_percentage_24h >= 0 ? styles.up : styles.down}`}>
-                      <img 
-                        src={coin.price_change_percentage_24h >= 0 ? chartUp : chartDown}
-                        alt={coin.price_change_percentage_24h >= 0 ? "up" : "down"}
+                    <span
+                      className={`${styles.change} ${coin.price_change_percentage_24h >= 0 ? styles.up : styles.down}`}
+                    >
+                      <img
+                        src={
+                          coin.price_change_percentage_24h >= 0
+                            ? chartUp
+                            : chartDown
+                        }
+                        alt={
+                          coin.price_change_percentage_24h >= 0 ? "up" : "down"
+                        }
                         className={styles.changeIcon}
                         onError={(e) => {
-                          e.target.style.display = 'none';
+                          e.target.style.display = "none";
                           if (e.target.nextSibling) {
-                            e.target.nextSibling.style.display = 'inline';
+                            e.target.nextSibling.style.display = "inline";
                           }
                         }}
                       />
-                      <span style={{ display: 'none' }}>
-                        {coin.price_change_percentage_24h >= 0 ? '📈' : '📉'}
+                      <span style={{ display: "none" }}>
+                        {coin.price_change_percentage_24h >= 0 ? "📈" : "📉"}
                       </span>
                       {Math.abs(coin.price_change_percentage_24h)?.toFixed(2)}%
                     </span>
                   </td>
                   <td className={styles.tdVolume}>
-                    <span className={styles.volume}>${formatVolume(coin.total_volume)}</span>
+                    <span className={styles.volume}>
+                      ${formatVolume(coin.total_volume)}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -215,13 +239,21 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className={styles.pagination}>
-            <button onClick={() => goToPage(1)} disabled={currentPage === 1} className={styles.pageBtn}>
+            <button
+              onClick={() => goToPage(1)}
+              disabled={currentPage === 1}
+              className={styles.pageBtn}
+            >
               ⏮ اولین
             </button>
-            <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1} className={styles.pageBtn}>
+            <button
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={styles.pageBtn}
+            >
               ◀ قبلی
             </button>
-            
+
             <div className={styles.pageNumbers}>
               {(() => {
                 const pages = [];
@@ -231,40 +263,52 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
                 } else {
                   if (currentPage <= 3) {
                     for (let i = 1; i <= 4; i++) pages.push(i);
-                    pages.push('...');
+                    pages.push("...");
                     pages.push(totalPages);
                   } else if (currentPage >= totalPages - 2) {
                     pages.push(1);
-                    pages.push('...');
-                    for (let i = totalPages - 3; i <= totalPages; i++) pages.push(i);
+                    pages.push("...");
+                    for (let i = totalPages - 3; i <= totalPages; i++)
+                      pages.push(i);
                   } else {
                     pages.push(1);
-                    pages.push('...');
-                    for (let i = currentPage - 1; i <= currentPage + 1; i++) pages.push(i);
-                    pages.push('...');
+                    pages.push("...");
+                    for (let i = currentPage - 1; i <= currentPage + 1; i++)
+                      pages.push(i);
+                    pages.push("...");
                     pages.push(totalPages);
                   }
                 }
-                return pages.map((page, idx) => (
-                  page === '...' ? (
-                    <span key={idx} className={styles.dots}>...</span>
+                return pages.map((page, idx) =>
+                  page === "..." ? (
+                    <span key={idx} className={styles.dots}>
+                      ...
+                    </span>
                   ) : (
                     <button
                       key={idx}
                       onClick={() => goToPage(page)}
-                      className={`${styles.pageNum} ${currentPage === page ? styles.activePage : ''}`}
+                      className={`${styles.pageNum} ${currentPage === page ? styles.activePage : ""}`}
                     >
                       {page}
                     </button>
-                  )
-                ));
+                  ),
+                );
               })()}
             </div>
-            
-            <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages} className={styles.pageBtn}>
+
+            <button
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={styles.pageBtn}
+            >
               بعدی ▶
             </button>
-            <button onClick={() => goToPage(totalPages)} disabled={currentPage === totalPages} className={styles.pageBtn}>
+            <button
+              onClick={() => goToPage(totalPages)}
+              disabled={currentPage === totalPages}
+              className={styles.pageBtn}
+            >
               آخرین ⏭
             </button>
           </div>
@@ -278,9 +322,9 @@ function TableCoin({ coins, currentPage, totalPages, onPageChange }) {
 
       {/* مودال چارت */}
       {selectedCoin && (
-        <CoinChart 
-          coin={selectedCoin} 
-          onClose={closeChart} 
+        <CoinChart
+          coin={selectedCoin}
+          onClose={closeChart}
           darkMode={darkMode}
         />
       )}

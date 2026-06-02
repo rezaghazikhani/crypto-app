@@ -2,19 +2,19 @@
 import { useState, useEffect } from "react";
 import styles from "./Loading.module.css";
 
-function Loading({ 
+function Loading({
   type = "spinner", // spinner, pulse, skeleton, wave, crypto
   fullScreen = true,
   message = "در حال بارگذاری...",
   subMessage = "لطفاً چند لحظه صبر کنید",
-  darkMode = true 
+  darkMode = true,
 }) {
   const [dots, setDots] = useState("");
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setDots(prev => prev.length >= 3 ? "" : prev + ".");
+      setDots((prev) => (prev.length >= 3 ? "" : prev + "."));
     }, 500);
     return () => clearInterval(interval);
   }, []);
@@ -22,7 +22,7 @@ function Loading({
   useEffect(() => {
     if (type === "progress") {
       const timer = setInterval(() => {
-        setProgress(prev => {
+        setProgress((prev) => {
           if (prev >= 100) {
             clearInterval(timer);
             return 100;
@@ -114,8 +114,8 @@ function Loading({
         return (
           <div className={styles.progressContainer}>
             <div className={styles.progressBar}>
-              <div 
-                className={styles.progressFill} 
+              <div
+                className={styles.progressFill}
                 style={{ width: `${progress}%` }}
               >
                 <div className={styles.progressGlow}></div>
@@ -137,18 +137,18 @@ function Loading({
   };
 
   const loadingContent = (
-    <div className={`${styles.loading} ${darkMode ? styles.dark : styles.light} ${fullScreen ? styles.fullScreen : ""}`}>
+    <div
+      className={`${styles.loading} ${darkMode ? styles.dark : styles.light} ${fullScreen ? styles.fullScreen : ""}`}
+    >
       <div className={styles.content}>
         {renderLoading()}
-        
+
         <div className={styles.textContainer}>
           <p className={styles.message}>
             {message}
             <span className={styles.dots}>{dots}</span>
           </p>
-          {subMessage && (
-            <p className={styles.subMessage}>{subMessage}</p>
-          )}
+          {subMessage && <p className={styles.subMessage}>{subMessage}</p>}
         </div>
 
         <div className={styles.tips}>
@@ -182,9 +182,11 @@ const tips = [
 // لودینگ مخصوص جدول
 export function TableLoading({ darkMode = true }) {
   return (
-    <div className={`${styles.tableLoading} ${darkMode ? styles.dark : styles.light}`}>
-      <Loading 
-        type="crypto" 
+    <div
+      className={`${styles.tableLoading} ${darkMode ? styles.dark : styles.light}`}
+    >
+      <Loading
+        type="crypto"
         fullScreen={false}
         message="در حال دریافت اطلاعات بازار"
         subMessage="در حال اتصال به API کوین‌گکو..."
@@ -208,7 +210,10 @@ export function SkeletonList({ count = 5, darkMode = false }) {
   return (
     <div className={styles.skeletonList}>
       {[...Array(count)].map((_, i) => (
-        <div key={i} className={`${styles.skeletonItem} ${darkMode ? styles.dark : ""}`}>
+        <div
+          key={i}
+          className={`${styles.skeletonItem} ${darkMode ? styles.dark : ""}`}
+        >
           <div className={styles.skeletonAvatarSmall}></div>
           <div className={styles.skeletonTextLine}></div>
           <div className={styles.skeletonTextLineShort}></div>
